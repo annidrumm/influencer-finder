@@ -43,17 +43,19 @@ exports[`InfluencerList renders influencer details correctly 1`] = `
 
 .c1 {
   background: var(--transparent-blue);
-  height: 300px;
+  min-height: 300px;
+  padding-top: 1px;
 }
 
 .c2 {
   width: 120px;
-  height: 190px;
+  height: 170px;
   display: block;
   margin-left: auto;
   margin-right: auto;
-  padding: 20px 0 0 0;
+  margin-top: 20px;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .c3 {
@@ -82,7 +84,8 @@ exports[`InfluencerList renders influencer details correctly 1`] = `
   font-family: 'Poppins';
   font-weight: var(--font-weight-light);
   margin: 50px 0 40px 0;
-  width: 300px;
+  width: min(300px,calc(100% - 32px));
+  padding-left: 0;
   margin-left: auto;
   margin-right: auto;
 }
@@ -109,7 +112,10 @@ exports[`InfluencerList renders influencer details correctly 1`] = `
       className="c1"
     >
       <img
+        alt="@fitness4life"
         className="c2"
+        decoding="async"
+        loading="eager"
       />
       <h2
         className="c3"
@@ -186,7 +192,10 @@ exports[`InfluencerList renders influencer details correctly 1`] = `
       className="c1"
     >
       <img
+        alt="@VeganPlace"
         className="c2"
+        decoding="async"
+        loading="lazy"
       />
       <h2
         className="c3"

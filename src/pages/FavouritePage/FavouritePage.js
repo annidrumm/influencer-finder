@@ -6,10 +6,15 @@ import { ReactComponent as HeartIcon } from '../../icons/heart.svg'
 export default function FavouritePage({ influencerData, onFavouriteClick }) {
   return (
     <section className="profiles">
-      {influencerData?.map((profile) => {
+      {influencerData?.map((profile, index) => {
         return (
           <WrapperStyled key={profile.id}>
-            <ImageStyled src={profile.image} />
+            <ImageStyled
+              src={profile.image}
+              alt={profile.username}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
             <UsernameStyled>{profile.username}</UsernameStyled>
             <CategoriesStyled>{profile.categories.join(', ')}</CategoriesStyled>
             <DetailListStyled>
@@ -88,12 +93,13 @@ const ButtonStyled = styled.button`
 
 const ImageStyled = styled.img`
   width: 120px;
-  height: 190px;
+  height: 170px;
   display: block;
   margin-left: auto;
   margin-right: auto;
-  padding: 20px 0 0 0;
+  margin-top: 20px;
   border-radius: 50%;
+  object-fit: cover;
 `
 
 const UsernameStyled = styled.h2`
@@ -119,7 +125,8 @@ const DetailListStyled = styled.ul`
   list-style-type: none;
   font-family: 'Poppins';
   font-weight: var(--font-weight-light);
-  width: 300px;
+  width: min(300px, calc(100% - 24px));
+  padding-left: 0;
   margin-left: auto;
   margin-right: auto;
 `

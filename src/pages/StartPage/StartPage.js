@@ -1,24 +1,22 @@
 import React from 'react'
 import styled from 'styled-components'
 import { Switch, Route, Link } from 'react-router-dom'
-import NicoMarks from '../../images/nico-marks-min.jpg'
-import Lena from '../../images/wesley-tingey-min.jpg'
-import VeganPaula from '../../images/gisela-carolina-min.jpg'
-import LouLou from '../../images/any-haust-min.jpg'
 import Button from '../../components/Button/Button'
+
+const portrait = (name) => `${process.env.PUBLIC_URL}/images/${name}-min.webp`
 
 export default function StartPage() {
   return (
     <WrapperStyled>
       <ContainerStyled>
         <LargeBoxStyled box="green"></LargeBoxStyled>
-        <ImageStyled src={NicoMarks}></ImageStyled>
+        <ImageStyled src={portrait('nico-marks')} alt="" decoding="async" />
         <SmallBoxStyled box="blue"></SmallBoxStyled>
-        <ImageStyled src={Lena}></ImageStyled>
+        <ImageStyled src={portrait('wesley-tingey')} alt="" decoding="async" />
         <LargeBoxStyled box="white"></LargeBoxStyled>
-        <ImageStyled src={VeganPaula}></ImageStyled>
+        <ImageStyled src={portrait('gisela-carolina')} alt="" decoding="async" />
         <SmallBoxStyled box="yellow"></SmallBoxStyled>
-        <ImageStyled src={LouLou}></ImageStyled>
+        <ImageStyled src={portrait('any-haust')} alt="" decoding="async" />
         <MediumBoxStyled box="pink"></MediumBoxStyled>
       </ContainerStyled>
       <TextContainerStyled>
@@ -88,8 +86,9 @@ const ImageStyled = styled.img`
   object-fit: cover;
 `
 const TextStyled = styled.p`
-  color: var(--font-color-white);
-  font-family: var(--font-weight-light);
+  color: var(--main-font-color);
+  font-family: 'Poppins', sans-serif;
+  font-weight: var(--font-weight-light);
   font-size: 20px;
   text-align: left;
   letter-spacing: 0.1em;

@@ -1,7 +1,6 @@
 import React from 'react'
 import { Switch, Route, Link } from 'react-router-dom'
 import styled from 'styled-components/macro'
-import Influencer from '../../images/influencer-min.jpg'
 import browse from '../../images/browse.jpg'
 
 export default function NavigationPage() {
@@ -12,7 +11,7 @@ export default function NavigationPage() {
         <Route>
           <Link style={{ textDecoration: 'none' }} to="/create">
             <ButtonStyled category="influencer">
-              <ImageStyled src={Influencer} alt="instagram influencer" />
+              <ImageStyled src={`${process.env.PUBLIC_URL}/images/influencer-min.webp`} alt="instagram influencer" decoding="async" />
             </ButtonStyled>
           </Link>
         </Route>
@@ -20,7 +19,7 @@ export default function NavigationPage() {
         <Route>
           <Link style={{ textDecoration: 'none' }} to="/categories">
             <ButtonStyled id="button" category="userCompany">
-              <ImageStyled src={browse} alt="office" />
+              <ImageStyled src={browse} alt="office" decoding="async" />
             </ButtonStyled>
           </Link>
         </Route>
@@ -42,6 +41,8 @@ const ButtonStyled = styled.button`
 `
 const ImageStyled = styled.img`
   height: 180px;
+  max-width: 100%;
+  object-fit: cover;
   opacity: 70%;
   border-radius: 15%;
 `

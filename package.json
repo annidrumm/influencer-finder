@@ -15,8 +15,8 @@
     "styled-components": "^5.1.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "react-scripts --openssl-legacy-provider start",
+    "build": "react-scripts --openssl-legacy-provider build",
     "test": "react-scripts test",
     "cypress": "cypress open",
     "eject": "react-scripts eject",
@@ -52,5 +52,8 @@
     "@testing-library/react": "^9.5.0",
     "babel-loader": "^8.1.0",
     "react-is": "^16.13.1"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

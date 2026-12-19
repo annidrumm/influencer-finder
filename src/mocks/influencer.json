@@ -2,235 +2,331 @@
   {
     "id": 1,
     "username": "@Lena",
-    "categories": ["Fitness"],
+    "categories": [
+      "Fitness"
+    ],
     "follower": 10000,
     "gender": "female",
     "age": "25 years",
     "location": "Hamburg",
-    "languages": ["German", "English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/wesley-tingey-min.jpg"
+    "languages": [
+      "German",
+      "English"
+    ],
+    "image": "/images/wesley-tingey-min.webp"
   },
   {
     "id": 2,
     "username": "@CarlaVaz",
-    "categories": ["Fashion"],
+    "categories": [
+      "Fashion"
+    ],
     "follower": 28590,
     "gender": "female",
     "age": "26 years",
     "location": "Berlin",
-    "languages": ["English", "German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/carlos-vaz-min.jpg"
+    "languages": [
+      "English",
+      "German"
+    ],
+    "image": "/images/carlos-vaz-min.webp"
   },
   {
     "id": 3,
     "username": "@LouLou",
-    "categories": ["Fashion", "Beauty"],
+    "categories": [
+      "Fashion",
+      "Beauty"
+    ],
     "follower": 128590,
     "gender": "female",
     "age": "28 years",
     "location": "Berlin",
-    "languages": ["English", "German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/any-haust-min.jpg"
+    "languages": [
+      "English",
+      "German"
+    ],
+    "image": "/images/any-haust-min.webp"
   },
   {
     "id": 4,
     "username": "@Maria",
-    "categories": ["Interior"],
+    "categories": [
+      "Interior"
+    ],
     "follower": 980,
     "gender": "female",
     "age": "20 years",
     "location": "Hamburg",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/aiony-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/aiony-min.webp"
   },
   {
     "id": 5,
     "username": "@VeganPaula",
-    "categories": ["Food"],
+    "categories": [
+      "Food"
+    ],
     "follower": 2500,
     "gender": "female",
     "age": "28 years",
     "location": "Munich",
-    "languages": ["German", "English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/gisela-carolina-min.jpg"
+    "languages": [
+      "German",
+      "English"
+    ],
+    "image": "/images/gisela-carolina-min.webp"
   },
   {
     "id": 6,
     "username": "@Mateo",
-    "categories": ["Interior"],
+    "categories": [
+      "Interior"
+    ],
     "follower": 160000,
     "gender": "male",
     "age": "32 years",
     "location": "Cologne",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/sayo-garcia-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/sayo-garcia-min.webp"
   },
-
   {
     "id": 7,
     "username": "@Lea",
-    "categories": ["Beauty"],
+    "categories": [
+      "Beauty"
+    ],
     "follower": 800,
     "gender": "female",
     "age": "26 years",
     "location": "Munich",
-    "languages": ["German", "English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/gabriel-silverio-min.jpg"
+    "languages": [
+      "German",
+      "English"
+    ],
+    "image": "/images/gabriel-silverio-min.webp"
   },
   {
     "id": 8,
     "username": "@SimpleMe",
-    "categories": ["Beauty"],
+    "categories": [
+      "Beauty"
+    ],
     "follower": 36980,
     "gender": "female",
     "age": "23 years",
     "location": "Hamburg",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/fezbot2000-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/fezbot2000-min.webp"
   },
   {
     "id": 9,
     "username": "@NicoMarks",
-    "categories": ["Interior", "Fashion"],
+    "categories": [
+      "Interior",
+      "Fashion"
+    ],
     "follower": 120000,
     "gender": "male",
     "age": "35 years",
     "location": "Hamburg",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/nico-marks-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/nico-marks-min.webp"
   },
   {
     "id": 10,
     "username": "@WanderLisa",
-    "categories": ["Travel"],
+    "categories": [
+      "Travel"
+    ],
     "follower": 123000,
     "gender": "female",
     "age": "35 years",
     "location": "Stuttgart",
-    "languages": ["German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/svyatoslav-romanov-min.jpg"
+    "languages": [
+      "German"
+    ],
+    "image": "/images/svyatoslav-romanov-min.webp"
   },
   {
     "id": 11,
     "username": "@Sorin",
-    "categories": ["Travel"],
+    "categories": [
+      "Travel"
+    ],
     "follower": 45000,
     "gender": "male",
     "age": "29 years",
     "location": "Stuttgart",
-    "languages": ["German", "English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/sorin-sirbu-min.jpg"
+    "languages": [
+      "German",
+      "English"
+    ],
+    "image": "/images/sorin-sirbu-min.webp"
   },
   {
     "id": 12,
     "username": "@Akachi",
-    "categories": ["Beauty"],
+    "categories": [
+      "Beauty"
+    ],
     "follower": 3900,
     "gender": "female",
     "age": "29 years",
     "location": "Stuttgart",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/prince-akachi-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/prince-akachi-min.webp"
   },
   {
     "id": 13,
     "username": "@JustJosh",
-    "categories": ["Interior"],
+    "categories": [
+      "Interior"
+    ],
     "follower": 82900,
     "gender": "male",
     "age": "26 years",
     "location": "Berlin",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/joanna-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/joanna-min.webp"
   },
   {
     "id": 14,
     "username": "@marie",
-    "categories": ["Fitness"],
+    "categories": [
+      "Fitness"
+    ],
     "follower": 22900,
     "gender": "female",
     "age": "21 years",
     "location": "Berlin",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/aiony-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/aiony-min.webp"
   },
   {
     "id": 15,
     "username": "@LinnCescon",
-    "categories": ["Food", "Travel"],
+    "categories": [
+      "Food",
+      "Travel"
+    ],
     "follower": 2900,
     "gender": "female",
     "age": "23 years",
     "location": "Cologne",
-    "languages": ["English", "German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/gian-cescon-min.jpg"
+    "languages": [
+      "English",
+      "German"
+    ],
+    "image": "/images/gian-cescon-min.webp"
   },
   {
     "id": 16,
     "username": "@FitWithFilip",
-    "categories": ["Food", "Fitness"],
+    "categories": [
+      "Food",
+      "Fitness"
+    ],
     "follower": 52900,
     "gender": "male",
     "age": "28 years",
     "location": "Cologne",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/filip-mroz-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/filip-mroz-min.webp"
   },
   {
     "id": 17,
     "username": "@Cara",
-    "categories": ["Travel"],
+    "categories": [
+      "Travel"
+    ],
     "follower": 590,
     "gender": "female",
     "age": "26 years",
     "location": "Stuttgart",
-    "languages": ["English", "German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/collins-lesulie-min.jpg"
+    "languages": [
+      "English",
+      "German"
+    ],
+    "image": "/images/collins-lesulie-min.webp"
   },
-
   {
     "id": 18,
     "username": "@Luise",
-    "categories": ["Fashion"],
+    "categories": [
+      "Fashion"
+    ],
     "follower": 28590,
     "gender": "female",
     "age": "26 years",
     "location": "Berlin",
-    "languages": ["English", "German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/brooke-cagle-min.jpg"
+    "languages": [
+      "English",
+      "German"
+    ],
+    "image": "/images/brooke-cagle-min.webp"
   },
-
   {
     "id": 19,
     "username": "@AmirsWorld",
-    "categories": ["Travel"],
+    "categories": [
+      "Travel"
+    ],
     "follower": 2890,
     "gender": "male",
     "age": "26 years",
     "location": "Hamburg",
-    "languages": ["English", "German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/amir-riazipour-min.jpg"
+    "languages": [
+      "English",
+      "German"
+    ],
+    "image": "/images/amir-riazipour-min.webp"
   },
   {
     "id": 20,
     "username": "@Alex",
-    "categories": ["Fashion", "Beauty"],
+    "categories": [
+      "Fashion",
+      "Beauty"
+    ],
     "follower": 92890,
     "gender": "female",
     "age": "25 years",
     "location": "Hamburg",
-    "languages": ["English"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/alex-hddife-min.jpg"
+    "languages": [
+      "English"
+    ],
+    "image": "/images/alex-hddife-min.webp"
   },
   {
     "id": 21,
     "username": "@Ian",
-    "categories": ["Travel"],
+    "categories": [
+      "Travel"
+    ],
     "follower": 380,
     "gender": "male",
     "age": "23 years",
     "location": "Cologne",
-    "languages": ["German"],
-    "image": "https://raw.githubusercontent.com/annidrumm/influencer-finder/master/src/images/ian-dooleyw-min.jpg"
+    "languages": [
+      "German"
+    ],
+    "image": "/images/ian-dooleyw-min.webp"
   }
 ]

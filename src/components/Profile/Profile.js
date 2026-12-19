@@ -10,7 +10,7 @@ export default function Profile({ username, categories, follower, gender, birthd
   const route = useLocation()
   const profile = {
     username, categories: list(categories), follower: Number(follower) || 0,
-    gender, age: birthday ? birthday + ' years' : '', location, languages: list(languages), image: defaultPicture,
+    gender: gender || 'Not specified', age: birthday ? birthday + ' years' : '', location, languages: list(languages), image: defaultPicture,
   }
   return (
     <Wrapper>

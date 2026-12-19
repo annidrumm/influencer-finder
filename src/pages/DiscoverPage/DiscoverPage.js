@@ -3,7 +3,9 @@ import styled from 'styled-components/macro'
 import { useHistory, useLocation } from 'react-router-dom'
 import InfluencerList from '../InfluencerList/InfluencerList'
 
-export const categories = ['All', 'Food', 'Fitness', 'Beauty', 'Fashion', 'Interior', 'Travel']
+import { creatorCategories } from '../../lib/creatorOptions'
+
+export const categories = ['All', ...creatorCategories]
 
 export function findCreators(profiles, { query = '', category = 'All', sort = 'default', reach = 'all' } = {}) {
   const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean)

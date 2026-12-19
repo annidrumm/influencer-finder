@@ -16,11 +16,13 @@ Find your perfect creator match. Influencer Finder is a mobile-first frontend de
 
 This is a portfolio demo rather than a live creator marketplace. Profiles are sample data; favourites and your own profile are stored on your device. The contact links use a sample email address, and there is no account system or backend.
 
-## Original design created in Adobe XD
+## Product experience
 
-![Original Influencer Finder design](src/images/influencer.png)
+![Influencer Finder user journey: welcome screen, discovering creators, favourites and profile management](docs/influencer-finder-user-journey.png)
 
 The current interface retains the original palette and Poppins typography with a streamlined user journey.
+
+[View the original Adobe XD design](src/images/influencer.png).
 
 ## Tech stack
 

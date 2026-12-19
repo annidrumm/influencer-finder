@@ -1,53 +1,25 @@
 import React from 'react'
-import 'jest-styled-components'
-import '@testing-library/jest-dom'
-import { render, fireEvent, waitFor } from '@testing-library/react'
+import { render, fireEvent } from '@testing-library/react'
 import CreateProfile from './CreateProfile'
-import HeaderCreateProfile from '../Header/HeaderCreateProfile'
 import { MemoryRouter } from 'react-router-dom'
 
-describe('CreateProfile', () => {
-  it('creates a new profile', async () => {
-    const { getByText, getByAltText, getByPlaceholderText } = render(
-      <MemoryRouter>
-        <HeaderCreateProfile headline="Create profile" /> <CreateProfile />
-      </MemoryRouter>
-    )
-
-    fireEvent.input(getByPlaceholderText('fitness4life'), {
-      target: {
-        value: '@fitness4life',
-      },
-    })
-    fireEvent.input(getByPlaceholderText('Food, Travel, Fitness, Beauty'), {
-      target: {
-        value: 'Fitness',
-      },
-    })
-    fireEvent.input(getByPlaceholderText('1200'), {
-      target: {
-        value: '1200',
-      },
-    })
-    fireEvent.input(getByPlaceholderText('female, male, diverse'), {
-      target: {
-        value: 'female',
-      },
-    })
-    fireEvent.input(getByPlaceholderText('28'), {
-      target: {
-        value: '28',
-      },
-    })
-    fireEvent.input(getByPlaceholderText('Berlin'), {
-      target: {
-        value: 'Hamburg',
-      },
-    })
-    fireEvent.input(getByPlaceholderText('German, English'), {
-      target: {
-        value: 'German',
-      },
-    })
-  })
+const profile = {
+  username: '@fitness4life', categories: 'Fitness', follower: '1200', gender: 'Female',
+  birthday: '28', location: 'Hamburg', languages: 'German, English',
+}
+test('creates a new profile with normalized text', () => {
+  const save = jest.fn()
+  const { getByLabelText, getByText } = render(<MemoryRouter><CreateProfile onCreateProfile={save} /></MemoryRouter>)
+  const names = {username:'Username',categories:'Categories',follower:'Followers',gender:'Gender',birthday:'Age',location:'Location',languages:'Languages'}
+  Object.keys(names).forEach(key => fireEvent.change(getByLabelText(new RegExp('^'+names[key])), {target: {value: profile[key]}}))
+  fireEvent.click(getByText('Create profile'))
+  expect(save).toHaveBeenCalledWith(profile)
+})
+test('prefills saved profile and saves edits', () => {
+  const save = jest.fn()
+  const { getByLabelText, getByText } = render(<MemoryRouter><CreateProfile initialProfile={profile} onCreateProfile={save} /></MemoryRouter>)
+  expect(getByLabelText('Location')).toHaveValue('Hamburg')
+  fireEvent.change(getByLabelText('Location'), {target:{value:'München'}})
+  fireEvent.click(getByText('Save changes'))
+  expect(save).toHaveBeenCalledWith({...profile, location:'München'})
 })

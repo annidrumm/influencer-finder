@@ -1,29 +1,21 @@
 import React from 'react'
 import renderer from 'react-test-renderer'
-import { render, getByText } from '@testing-library/react'
-import '@testing-library/jest-dom/extend-expect'
+import { render } from '@testing-library/react'
 import Profile from './Profile'
 import { MemoryRouter } from 'react-router-dom'
 
-describe('Profile', () => {
-  it('display your profile', () => {
-    const userProfile = [
-      {
-        id: 1,
-        username: '@fitness4life',
-        categories: ['Fitness'],
-        follower: '10k',
-        gender: 'female',
-        age: '25 years',
-        location: 'Hamburg',
-        languages: ['German, ', 'English'],
-      },
-    ]
-    const tree = renderer.create(
-      <MemoryRouter>
-        <Profile userProfile={userProfile} />
-      </MemoryRouter>
-    )
-    expect(tree).toMatchSnapshot()
-  })
+const userProfile = {
+  username: '@fitness4life', categories: 'Fitness', follower: '10000', gender: 'female',
+  birthday: '25', location: 'Hamburg', languages: 'German, English'
+}
+test('shows the saved profile and a link to edit, without contact controls', () => {
+  const { getByText, getByRole, queryByText } = render(<MemoryRouter><Profile {...userProfile}/></MemoryRouter>)
+  expect(getByText('@fitness4life')).toBeInTheDocument()
+  expect(getByText('25 years')).toBeInTheDocument()
+  expect(getByRole('link', {name:'Edit profile'})).toHaveAttribute('href','/create')
+  expect(queryByText('Contact creator')).not.toBeInTheDocument()
+})
+test('Profile display your profile', () => {
+  const tree = renderer.create(<MemoryRouter><Profile {...userProfile}/></MemoryRouter>)
+  expect(tree).toMatchSnapshot()
 })

@@ -1,125 +1,87 @@
-import React from 'react'
-import { Switch, Route } from 'react-router-dom'
-import NavigationPage from './pages/NavigationPage/NavigationPage.js'
-import StartPage from './pages/StartPage/StartPage.js'
-import CreateProfile from './components/CreateProfile/CreateProfile.js'
-import Profile from './components/Profile/Profile.js'
-import CategoryPage from './pages/CategoryPage/CategoryPage.js'
-import InfluencerList from './pages/InfluencerList/InfluencerList.js'
-import HeaderInfluencerList from './components/Header/HeaderInfluencerList'
-import HeaderFavourites from './components/Header/HeaderFavourites'
-import HeaderCreateProfile from './components/Header/HeaderCreateProfile'
+import React, { useEffect, useRef } from 'react'
+import { Switch, Route, Redirect, useLocation, Link } from 'react-router-dom'
+import styled from 'styled-components/macro'
+import StartPage from './pages/StartPage/StartPage'
+import DiscoverPage, { categories } from './pages/DiscoverPage/DiscoverPage'
+import CreateProfile from './components/CreateProfile/CreateProfile'
+import Profile from './components/Profile/Profile'
 import useInfluencers from './hooks/useInfluencers'
 import useProfile from './hooks/useProfile'
-import FavouritePage from './pages/FavouritePage/FavouritePage.js'
+import FavouritePage from './pages/FavouritePage/FavouritePage'
+import BottomNavigation from './components/BottomNavigation/BottomNavigation'
 
 export default function App() {
   const [influencers, setInfluencers] = useInfluencers()
   const [userProfile, setUserProfile] = useProfile()
+  const location = useLocation()
+  const discoverUrl = useRef('/discover')
+  if (location.pathname === '/discover') discoverUrl.current = '/discover' + location.search
 
-  return (
-    <main>
-      <Switch>
-        <Route exact path="/">
-          <StartPage />
-        </Route>
-        <Route exact path="/navigate">
-          <NavigationPage />
-        </Route>
-        <Route path="/create">
-          <CreateProfile
-            onCreateProfile={(profile) => setUserProfile(profile)}
-          />
-        </Route>
-        <Route path="/profile">
-          <HeaderCreateProfile headline="Your profile" />
-          {userProfile && (
-            <Profile key={userProfile.username} {...userProfile} />
-          )}
-        </Route>
-        <Route exact path="/categories">
-          <CategoryPage />
-        </Route>
-        <Route path="/influencerList">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/food">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers.filter((profile) =>
-              profile.categories.includes('Food')
-            )}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/fitness">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers.filter((profile) =>
-              profile.categories.includes('Fitness')
-            )}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/beauty">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers.filter((profile) =>
-              profile.categories.includes('Beauty')
-            )}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/fashion">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers.filter((profile) =>
-              profile.categories.includes('Fashion')
-            )}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/interior">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers.filter((profile) =>
-              profile.categories.includes('Interior')
-            )}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/travel">
-          <HeaderInfluencerList headline="Browse" />
-          <InfluencerList
-            influencerData={influencers.filter((profile) =>
-              profile.categories.includes('Travel')
-            )}
-            onFavouriteClick={toggleFavourite}
-          />
-        </Route>
-        <Route path="/favourites">
-          <HeaderFavourites headline="Favourites" />
-          <FavouritePage
-            onFavouriteClick={toggleFavourite}
-            influencerData={influencers.filter(
-              (profile) => profile.isFavourite
-            )}
-          />
-        </Route>
-      </Switch>
-    </main>
-  )
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
 
   function toggleFavourite(influencer) {
-    const index = influencers.indexOf(influencer)
-    setInfluencers([
-      ...influencers.slice(0, index),
-      { ...influencer, isFavourite: !influencer.isFavourite },
-      ...influencers.slice(index + 1),
-    ])
+    setInfluencers(previous => previous.map(profile => profile.id === influencer.id ? { ...profile, isFavourite: !profile.isFavourite } : profile))
   }
+
+  return (
+    <Main $withNav={location.pathname !== '/'}>
+      <Switch>
+        <Route exact path="/"><StartPage hasProfile={Boolean(userProfile)} /></Route>
+        <Route exact path="/discover"><DiscoverPage profiles={influencers} onFavouriteClick={toggleFavourite} /></Route>
+        <Route exact path="/create"><CreateProfile initialProfile={userProfile} onCreateProfile={setUserProfile} /></Route>
+        <Route exact path="/profile">
+          {userProfile ? <Profile {...userProfile} /> : (
+            <Empty>
+              <Heading>My profile</Heading>
+              <p>Create a profile to see how you would appear to brands.</p>
+              <Action to="/create">Create your profile</Action>
+            </Empty>
+          )}
+        </Route>
+        <Route exact path="/favourites">
+          <Heading>Favourites</Heading>
+          <FavouritePage influencerData={influencers.filter(profile => profile.isFavourite)} onFavouriteClick={toggleFavourite} />
+          {!influencers.some(profile => profile.isFavourite) && <Empty><Action to={discoverUrl.current}>Discover creators</Action></Empty>}
+        </Route>
+        <Route exact path={['/navigate', '/categories', '/influencerList']}><Redirect to="/discover" /></Route>
+        {categories.slice(1).map(category => (
+          <Route exact key={category} path={'/' + category.toLowerCase()}>
+            <Redirect to={'/discover?category=' + category.toLowerCase()} />
+          </Route>
+        ))}
+        <Redirect to="/" />
+      </Switch>
+      {location.pathname !== '/' && <BottomNavigation discoverUrl={discoverUrl.current} />}
+    </Main>
+  )
 }
+const Main = styled.main`
+  min-height: 100vh;
+  padding-bottom: ${({ $withNav }) => $withNav ? 'calc(76px + env(safe-area-inset-bottom, 0px))' : '0'};
+`
+const Heading = styled.h1`
+  margin: 0;
+  padding: 22px 14px 16px;
+  font-size: 24px;
+  font-weight: 600;
+`
+const Empty = styled.section`
+  padding: 0 14px 24px;
+  color: #c4badb;
+  font-size: 14px;
+  p { line-height: 1.6; margin-bottom: 22px; }
+  h1 { padding-left: 0; color: white; }
+`
+const Action = styled(Link)`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--darkgreen);
+  color: var(--background-darkblue);
+  text-decoration: none;
+  font-weight: 600;
+`

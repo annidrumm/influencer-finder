@@ -3,12 +3,12 @@ import styled from 'styled-components/macro'
 import PropTypes from 'prop-types'
 import { ReactComponent as HeartIcon } from '../../icons/heart.svg'
 
-export default function InfluencerCard({ profile, onFavouriteClick, eager }) {
+export default function InfluencerCard({ profile, onFavouriteClick, eager, preview = false }) {
   const isFavourite = Boolean(profile.isFavourite)
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader $preview={preview}>
         <Avatar
           src={profile.image}
           alt={profile.username}
@@ -22,7 +22,7 @@ export default function InfluencerCard({ profile, onFavouriteClick, eager }) {
           <Category>{profile.categories.join(', ')}</Category>
           <Followers>{profile.follower.toLocaleString('en-US')} <span>Followers</span></Followers>
         </Identity>
-        <LikeButton
+        {!preview && <LikeButton
           type="button"
           data-testid="like-button"
           aria-label={isFavourite ? `Remove ${profile.username} from favourites` : `Add ${profile.username} to favourites`}
@@ -30,7 +30,7 @@ export default function InfluencerCard({ profile, onFavouriteClick, eager }) {
           onClick={() => onFavouriteClick(profile)}
         >
           <HeartIcon aria-hidden="true" focusable="false" fill={isFavourite ? 'var(--darkpink)' : 'none'} />
-        </LikeButton>
+        </LikeButton>}
       </CardHeader>
       <Details>
         <div><dt>Location</dt><dd>{profile.location}</dd></div>
@@ -38,14 +38,15 @@ export default function InfluencerCard({ profile, onFavouriteClick, eager }) {
         <div><dt>Gender</dt><dd>{profile.gender}</dd></div>
         <div><dt>Languages</dt><dd>{profile.languages.join(', ')}</dd></div>
       </Details>
-      <Contact href="mailto:influencer@gmail.com" aria-label={`Contact ${profile.username}`}>Contact</Contact>
+      {!preview && <Contact href="mailto:influencer@gmail.com" aria-label={`Contact ${profile.username}`}>Contact creator</Contact>}
     </Card>
   )
 }
 
 InfluencerCard.propTypes = {
   profile: PropTypes.object.isRequired,
-  onFavouriteClick: PropTypes.func.isRequired,
+  onFavouriteClick: PropTypes.func,
+  preview: PropTypes.bool,
   eager: PropTypes.bool,
 }
 
@@ -59,7 +60,7 @@ const Card = styled.article`
 
 const CardHeader = styled.div`
   display: grid;
-  grid-template-columns: 68px minmax(0, 1fr) 44px;
+  grid-template-columns: 68px minmax(0, 1fr) ${({ $preview }) => $preview ? '' : '44px'};
   align-items: center;
   gap: 10px;
 `

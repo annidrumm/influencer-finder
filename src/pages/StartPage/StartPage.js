@@ -1,101 +1,89 @@
 import React from 'react'
 import styled from 'styled-components'
-import { Switch, Route, Link } from 'react-router-dom'
-import Button from '../../components/Button/Button'
+import { Link } from 'react-router-dom'
 
-const portrait = (name) => `${process.env.PUBLIC_URL}/images/${name}-min.webp`
+const portrait = name => `${process.env.PUBLIC_URL}/images/${name}-min.webp`
 
-export default function StartPage() {
+export default function StartPage({ hasProfile = false }) {
   return (
-    <WrapperStyled>
-      <ContainerStyled>
-        <LargeBoxStyled box="green"></LargeBoxStyled>
-        <ImageStyled src={portrait('nico-marks')} alt="" decoding="async" />
-        <SmallBoxStyled box="blue"></SmallBoxStyled>
-        <ImageStyled src={portrait('wesley-tingey')} alt="" decoding="async" />
-        <LargeBoxStyled box="white"></LargeBoxStyled>
-        <ImageStyled src={portrait('gisela-carolina')} alt="" decoding="async" />
-        <SmallBoxStyled box="yellow"></SmallBoxStyled>
-        <ImageStyled src={portrait('any-haust')} alt="" decoding="async" />
-        <MediumBoxStyled box="pink"></MediumBoxStyled>
-      </ContainerStyled>
-      <TextContainerStyled>
-        <TextStyled>
-          <strong>Browse</strong> through<br></br> thousands of<br></br>{' '}
-          <strong>influencers</strong> and<br></br> find the one<br></br> that
-          will fit just right.
-        </TextStyled>
-      </TextContainerStyled>
-      <Switch>
-        <Route>
-          <Link style={{ textDecoration: 'none' }} to="/navigate">
-            <Button headline="Start">Start</Button>
-          </Link>
-        </Route>
-      </Switch>
-    </WrapperStyled>
+    <Wrapper>
+      <Mosaic aria-hidden="true">
+        <Tile color="var(--darkgreen)" />
+        <Photo src={portrait('nico-marks')} alt="" decoding="async" />
+        <Tile color="var(--lightpurple)" round />
+        <Photo src={portrait('wesley-tingey')} alt="" decoding="async" />
+        <Tile color="var(--lightpink)" />
+        <Photo src={portrait('gisela-carolina')} alt="" decoding="async" />
+      </Mosaic>
+      <Brand>Influencer Finder</Brand>
+      <Headline>Find your perfect creator match.</Headline>
+      <Description>Discover creators who align with your brand.</Description>
+      <Actions>
+        <Primary to="/discover">Find creators <span aria-hidden="true">→</span></Primary>
+        <Secondary to={hasProfile ? '/profile' : '/create'}>{hasProfile ? 'My profile' : 'Create your profile'}</Secondary>
+      </Actions>
+    </Wrapper>
   )
 }
-
-const WrapperStyled = styled.section`
-  margin: 5px auto;
+const Wrapper = styled.section`
+  padding: 28px 20px 32px;
 `
-const ContainerStyled = styled.section`
-  display: flex;
-  flex-wrap: wrap;
-`
-const SmallBoxStyled = styled.div`
-  background-color: var(--lightblue);
-  border-radius: 10px;
-  margin: 5px;
-  width: 110px;
-  height: 90px;
-  background-color: ${({ box }) =>
-    box === 'blue'
-      ? 'var(--lightblue)'
-      : box === 'yellow'
-      ? 'var(--darkyellow)'
-      : 'var(--darkyellow)'};
-`
-const MediumBoxStyled = styled.div`
-  border: 2px solid var(--lightpink);
-  background-color: var(--lightpink);
-  border-radius: 10px;
-  width: 120px;
-  height: 90px;
-  margin: 5px;
-`
-const LargeBoxStyled = styled.div`
-  display: flex;
-  border-radius: 10px;
-  margin: 5px;
-  width: 130px;
-  height: 90px;
-  background-color: ${({ box }) =>
-    box === 'green'
-      ? 'var(--darkgreen)'
-      : box === 'white'
-      ? 'var(--main-font-color)'
-      : 'var(--main-font-color)'};
-`
-const ImageStyled = styled.img`
-  border-radius: 50px;
-  width: 100px;
-  height: 100px;
-  margin: 6px;
-  object-fit: cover;
-`
-const TextStyled = styled.p`
-  color: var(--main-font-color);
-  font-family: 'Poppins', sans-serif;
-  font-weight: var(--font-weight-light);
-  font-size: 20px;
-  text-align: left;
-  letter-spacing: 0.1em;
-  word-spacing: 0.2em;
-`
-const TextContainerStyled = styled.section`
+const Mosaic = styled.div`
   display: grid;
-  place-items: center;
-  margin-bottom: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 30px;
+`
+const Tile = styled.div`
+  aspect-ratio: 1;
+  border-radius: ${({ round }) => round ? '50%' : '18px'};
+  background: ${({ color }) => color};
+`
+const Photo = styled.img`
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+`
+const Brand = styled.p`
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--lightpurple);
+  margin: 0 0 10px;
+`
+const Headline = styled.h1`
+  font-size: clamp(29px, 8vw, 35px);
+  font-weight: 600;
+  line-height: 1.18;
+  margin: 0;
+`
+const Description = styled.p`
+  color: #c4badb;
+  margin: 14px 0 28px;
+  font-size: 16px;
+  line-height: 1.6;
+`
+const Actions = styled.div`
+  display: grid;
+  gap: 12px;
+`
+const Primary = styled(Link)`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: 28px;
+  background: var(--darkgreen);
+  color: var(--background-darkblue);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+`
+const Secondary = styled(Primary)`
+  background: transparent;
+  border: 1px solid var(--lightpurple);
+  color: var(--lightpurple);
 `

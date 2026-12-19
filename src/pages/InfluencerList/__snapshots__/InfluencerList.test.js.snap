@@ -252,7 +252,7 @@ exports[`InfluencerList renders influencer details correctly 1`] = `
       className="c10"
       href="mailto:influencer@gmail.com"
     >
-      Contact
+      Contact creator
     </a>
   </article>
   <article
@@ -350,7 +350,7 @@ exports[`InfluencerList renders influencer details correctly 1`] = `
       className="c10"
       href="mailto:influencer@gmail.com"
     >
-      Contact
+      Contact creator
     </a>
   </article>
 </section>

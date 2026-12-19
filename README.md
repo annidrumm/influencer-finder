@@ -1,48 +1,40 @@
 # Influencer Finder
 
-> Final project for neuefische web development bootcamp
+> Final project for the neuefische web development bootcamp
 
-### An App To Build Brand Awareness
+Find your perfect creator match. Influencer Finder is a mobile-first frontend demo for discovering creators who align with a brand.
 
-The right influencers can help you spread awareness about your brands by helping you reach out to your target audience. Companies partner with influencers to let more people know about their products without promoting their brand directly.
+[Open the live demo](https://influencer-finder.vercel.app/)
 
-Are you creating a campaign and need someone to promote it? Most preferably someone adored by millions, who nailed social media to perfection? With this app you can browse through thousands of influencers and find the one that will fit just right.
+## Features
 
-### Final Design Created In Adobe XD
+- Discover 21 sample creator profiles through name, location and category search.
+- Filter by category and follower range; sort by follower count or name.
+- Save and revisit favourite profiles, with the current discovery filters preserved while navigating.
+- Create, preview and edit a personal demo profile.
+- Responsive compact profile cards, consistent navigation and optimized local WebP images.
 
-![influencer-finder](src/images/influencer.png)
+This is a portfolio demo rather than a live creator marketplace. Profiles are sample data; favourites and your own profile are stored on your device. The contact links use a sample email address, and there is no account system or backend.
 
-### `Demo`
+## Original design created in Adobe XD
 
-You can view the app here:
-[Demo Version](https://influencer-finder.vercel.app/)
+![Original Influencer Finder design](src/images/influencer.png)
 
-## `Tech Stack`
+The current interface retains the original palette and Poppins typography with a streamlined user journey.
 
-- React
-- React Hooks
-- React-Router
-- Local Storage
-- PropTypes
-- Storybook
-- Styled Components
-- Cypress tests
-- React Testing Library
-- Git Workflow
-- npm
-- Vercel
+## Tech stack
 
-## `Project setup`
+- React, React Hooks, React Router
+- Local Storage, PropTypes, Styled Components
+- Storybook, Cypress, React Testing Library
+- Git, npm, Vercel
 
-1. Clone this repository.
-2. Install all npm dependencies
+## Project setup
 
-   `npm install`
-
-3. To run the app in development mode npm start, then open http://localhost:3000 to view it in the browser
-4. To run Storybook
-   `npm run storybook`
-5. To run unit and component tests
-   `npm test`
-6. To run Cypress tests
-   `npm run cypress` and `npm start`
+1. Clone the repository and use Node.js 24.
+2. Install dependencies: `npm ci --legacy-peer-deps`
+3. Start the development server: `npm start` (http://localhost:3000).
+4. Run unit and component tests: `npm test`.
+5. Create a production build: `npm run build`.
+6. Run Storybook: `npm run storybook`.
+7. To run Cypress tests, start the development server and run `npm run cypress`.

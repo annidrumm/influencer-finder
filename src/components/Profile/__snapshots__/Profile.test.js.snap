@@ -1,66 +1,101 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Profile display your profile 1`] = `
-<section>
-  <section
-    className="Profile__ContainerStyled-sc-1vgne1u-0 jQaQPJ"
+<section
+  className="Profile__Wrapper-sc-1vgne1u-0 gnoyra"
+>
+  <h1
+    className="Profile__Heading-sc-1vgne1u-1 iXvmzO"
   >
-    <img
-      className="Profile__ImageStyled-sc-1vgne1u-1 iRYdQZ"
-      src="default-image.svg"
-    />
-    <h2
-      className="Profile__UsernameStyled-sc-1vgne1u-2 goUbuk"
-    />
-    <h3
-      className="Profile__CategoriesStyled-sc-1vgne1u-3 fvfCkL"
-    />
-  </section>
-  <ul
-    className="Profile__DetailListStyled-sc-1vgne1u-4 kyWEGX"
+    My profile
+  </h1>
+  <p
+    className="Profile__Description-sc-1vgne1u-3 dKMwLP"
   >
-    <li
-      className="Profile__DetailItemStyled-sc-1vgne1u-5 kSFOKB"
+    Preview how your profile appears to brands. This demo profile is stored only on this device.
+  </p>
+  <article
+    className="InfluencerCard__Card-rqq1bj-0 haTFRp"
+  >
+    <div
+      className="InfluencerCard__CardHeader-rqq1bj-1 kLJwqj"
     >
-      <strong>
-        Follower:
-      </strong>
-       
-    </li>
-    <li
-      className="Profile__DetailItemStyled-sc-1vgne1u-5 kSFOKB"
+      <img
+        alt="@fitness4life"
+        className="InfluencerCard__Avatar-rqq1bj-2 wLGYe"
+        decoding="async"
+        height="68"
+        loading="eager"
+        src="default-image.svg"
+        width="68"
+      />
+      <div
+        className="InfluencerCard__Identity-rqq1bj-3 iHAVne"
+      >
+        <h3
+          className="InfluencerCard__Username-rqq1bj-4 iWyUBO"
+        >
+          @fitness4life
+        </h3>
+        <p
+          className="InfluencerCard__Category-rqq1bj-5 bRnYaZ"
+        >
+          Fitness
+        </p>
+        <p
+          className="InfluencerCard__Followers-rqq1bj-6 hwRQWP"
+        >
+          10,000
+           
+          <span>
+            Followers
+          </span>
+        </p>
+      </div>
+    </div>
+    <dl
+      className="InfluencerCard__Details-rqq1bj-8 exNKRA"
     >
-      <strong>
-        Gender:
-      </strong>
-       
-    </li>
-    <li
-      className="Profile__DetailItemStyled-sc-1vgne1u-5 kSFOKB"
-      id="age"
-    >
-      <strong>
-        Age:
-      </strong>
-       
-       years
-    </li>
-    <li
-      className="Profile__DetailItemStyled-sc-1vgne1u-5 kSFOKB"
-    >
-      <strong>
-        Location:
-      </strong>
-       
-    </li>
-    <li
-      className="Profile__DetailItemStyled-sc-1vgne1u-5 kSFOKB"
-    >
-      <strong>
-        Languages:
-      </strong>
-       
-    </li>
-  </ul>
+      <div>
+        <dt>
+          Location
+        </dt>
+        <dd>
+          Hamburg
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Age
+        </dt>
+        <dd>
+          25 years
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Gender
+        </dt>
+        <dd>
+          female
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Languages
+        </dt>
+        <dd>
+          German, English
+        </dd>
+      </div>
+    </dl>
+  </article>
+  <a
+    className="Profile__Edit-sc-1vgne1u-4 caeBdF"
+    href="/create"
+    onClick={[Function]}
+  >
+    Edit profile
+  </a>
 </section>
 `;

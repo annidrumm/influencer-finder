@@ -7,7 +7,7 @@ export default function FavouritePage({ influencerData, onFavouriteClick }) {
     <InfluencerList
       influencerData={influencerData}
       onFavouriteClick={onFavouriteClick}
-      emptyMessage="No favourites yet. Save profiles you like while browsing."
+      emptyMessage="Your favourites start here. Save creators you like and find them here whenever you need them."
     />
   )
 }

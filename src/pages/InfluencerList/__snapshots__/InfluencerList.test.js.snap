@@ -1,271 +1,357 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`InfluencerList renders influencer details correctly 1`] = `
-.c5 {
-  background: var(--lightpink);
-  border-radius: 50%;
-  text-align: center;
-  height: 60px;
-  width: 60px;
-  display: block;
-  margin: auto;
-  margin-top: 15px;
-  border: none;
-  stroke: #e693b5;
-}
-
-.c6 {
-  margin-top: 3px;
-}
-
-.c10 {
-  color: var(--main-font-color);
-  font-family: var(--font-weight-light);
-  background: var(--darkgreen);
-  border: var(--darkgreen);
-  box-shadow: 0 3px 10px var(--boxshadow-color);
-  font-size: 18px;
-  border-radius: 40px;
-  width: 130px;
-  height: 75px;
-  display: block;
-  border: none;
-  margin-right: auto;
-  margin-left: auto;
-  margin-bottom: 60px;
-  cursor: pointer;
-}
-
-.c0 {
-  margin: 0px auto;
-  max-width: 400px;
-}
-
 .c1 {
-  background: var(--transparent-blue);
-  min-height: 300px;
-  padding-top: 1px;
+  background: #ffffff08;
+  border: 1px solid #ffffff35;
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 0;
 }
 
 .c2 {
-  width: 120px;
-  height: 170px;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 20px;
-  border-radius: 50%;
-  object-fit: cover;
+  display: grid;
+  grid-template-columns: 68px minmax(0,1fr) 44px;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 10px;
 }
 
 .c3 {
-  font-family: 'Poppins';
-  font-weight: var(--font-weight-semibold);
-  font-size: 20px;
-  text-align: center;
-  padding: 10px 0 0 0;
-  margin-top: 0;
-  margin-bottom: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: var(--transparent-blue);
 }
 
 .c4 {
-  font-family: 'Poppins';
-  font-weight: var(--font-weight-light);
-  font-size: 18px;
-  text-align: center;
-  margin-top: 0;
-  margin-bottom: 0;
+  min-width: 0;
+}
+
+.c5 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.c6 {
+  margin: 3px 0;
+  color: var(--lightpurple);
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .c7 {
-  text-align: left;
   margin: 0;
-  list-style-type: none;
-  font-family: 'Poppins';
-  font-weight: var(--font-weight-light);
-  margin: 50px 0 40px 0;
-  width: min(300px,calc(100% - 32px));
-  padding-left: 0;
-  margin-left: auto;
-  margin-right: auto;
+  color: var(--darkgreen);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.c7 span {
+  font-weight: var(--font-weight-regular);
+  font-size: 12px;
 }
 
 .c8 {
-  -webkit-letter-spacing: 1px;
-  -moz-letter-spacing: 1px;
-  -ms-letter-spacing: 1px;
-  letter-spacing: 1px;
-  margin: 10px 0;
-  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  -webkit-align-self: start;
+  -ms-flex-item-align: start;
+  align-self: start;
+  border: 0;
+  border-radius: 50%;
+  background: #f9d9da18;
+  stroke: var(--darkpink);
+  color: var(--darkpink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.c8 svg {
+  width: 22px;
+  height: 22px;
+}
+
+.c8[aria-pressed='true'] {
+  background: var(--lightpink);
+}
+
+.c8:hover {
+  background: var(--lightpink);
 }
 
 .c9 {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  -webkit-column-gap: 12px;
+  column-gap: 12px;
+  row-gap: 8px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff24;
+  line-height: 1.4;
+}
+
+.c9 dt {
+  color: #c4badb;
+  font-size: 11px;
+}
+
+.c9 dd {
+  font-size: 13px;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.c9 div:nth-child(3) dd {
+  text-transform: capitalize;
+}
+
+.c10 {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 24px;
+  background: var(--darkgreen);
+  color: var(--background-darkblue);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
   -webkit-text-decoration: none;
   text-decoration: none;
+  -webkit-transition: background-color 150ms ease;
+  transition: background-color 150ms ease;
+}
+
+.c10:hover {
+  background: var(--lightgreen);
+}
+
+.c0 {
+  display: grid;
+  gap: 12px;
+  margin: 0 auto;
+  padding: 4px 14px 28px;
+  max-width: 400px;
 }
 
 <section
   className="c0 profiles"
 >
-  <section>
-    <section
-      className="c1"
+  <article
+    className="c1"
+  >
+    <div
+      className="c2"
     >
       <img
         alt="@fitness4life"
-        className="c2"
-        decoding="async"
-        loading="eager"
-      />
-      <h2
         className="c3"
-      >
-        @fitness4life
-      </h2>
-      <h3
+        decoding="async"
+        height="68"
+        loading="eager"
+        width="68"
+      />
+      <div
         className="c4"
       >
-        Fitness
-      </h3>
-      <section>
-        <button
+        <h3
           className="c5"
-          id="like-button"
-          onClick={[Function]}
         >
-          <svg
-            className="c6"
-            fill="var(--lightpink)"
-          >
-            heart.svg
-          </svg>
-        </button>
-      </section>
-    </section>
-    <ul
-      className="c7"
-    >
-      <li
+          @fitness4life
+        </h3>
+        <p
+          className="c6"
+        >
+          Fitness
+        </p>
+        <p
+          className="c7"
+        >
+          10k
+           
+          <span>
+            Followers
+          </span>
+        </p>
+      </div>
+      <button
+        aria-label="Add @fitness4life to favourites"
+        aria-pressed={false}
         className="c8"
+        data-testid="like-button"
+        onClick={[Function]}
+        type="button"
       >
-        Follower: 
-        10k
-      </li>
-      <li
-        className="c8"
-      >
-        Gender: 
-        female
-      </li>
-      <li
-        className="c8"
-      >
-        Age: 
-        25 years
-      </li>
-      <li
-        className="c8"
-      >
-        Location: 
-        Hamburg
-      </li>
-      <li
-        className="c8"
-      >
-        Languages: 
-        German, , English
-      </li>
-    </ul>
-    <a
+        <svg
+          aria-hidden="true"
+          fill="none"
+          focusable="false"
+        >
+          heart.svg
+        </svg>
+      </button>
+    </div>
+    <dl
       className="c9"
+    >
+      <div>
+        <dt>
+          Location
+        </dt>
+        <dd>
+          Hamburg
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Age
+        </dt>
+        <dd>
+          25 years
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Gender
+        </dt>
+        <dd>
+          female
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Languages
+        </dt>
+        <dd>
+          German, , English
+        </dd>
+      </div>
+    </dl>
+    <a
+      aria-label="Contact @fitness4life"
+      className="c10"
       href="mailto:influencer@gmail.com"
     >
-      <button
-        className="c10"
-      >
-        Contact
-      </button>
+      Contact
     </a>
-  </section>
-  <section>
-    <section
-      className="c1"
+  </article>
+  <article
+    className="c1"
+  >
+    <div
+      className="c2"
     >
       <img
         alt="@VeganPlace"
-        className="c2"
-        decoding="async"
-        loading="lazy"
-      />
-      <h2
         className="c3"
-      >
-        @VeganPlace
-      </h2>
-      <h3
+        decoding="async"
+        height="68"
+        loading="lazy"
+        width="68"
+      />
+      <div
         className="c4"
       >
-        Food, Health
-      </h3>
-      <section>
-        <button
+        <h3
           className="c5"
-          id="like-button"
-          onClick={[Function]}
         >
-          <svg
-            className="c6"
-            fill="var(--lightpink)"
-          >
-            heart.svg
-          </svg>
-        </button>
-      </section>
-    </section>
-    <ul
-      className="c7"
-    >
-      <li
+          @VeganPlace
+        </h3>
+        <p
+          className="c6"
+        >
+          Food, Health
+        </p>
+        <p
+          className="c7"
+        >
+          1.000
+           
+          <span>
+            Followers
+          </span>
+        </p>
+      </div>
+      <button
+        aria-label="Add @VeganPlace to favourites"
+        aria-pressed={false}
         className="c8"
+        data-testid="like-button"
+        onClick={[Function]}
+        type="button"
       >
-        Follower: 
-        1.000
-      </li>
-      <li
-        className="c8"
-      >
-        Gender: 
-        female
-      </li>
-      <li
-        className="c8"
-      >
-        Age: 
-        28 years
-      </li>
-      <li
-        className="c8"
-      >
-        Location: 
-        Munich
-      </li>
-      <li
-        className="c8"
-      >
-        Languages: 
-        German, , English
-      </li>
-    </ul>
-    <a
+        <svg
+          aria-hidden="true"
+          fill="none"
+          focusable="false"
+        >
+          heart.svg
+        </svg>
+      </button>
+    </div>
+    <dl
       className="c9"
+    >
+      <div>
+        <dt>
+          Location
+        </dt>
+        <dd>
+          Munich
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Age
+        </dt>
+        <dd>
+          28 years
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Gender
+        </dt>
+        <dd>
+          female
+        </dd>
+      </div>
+      <div>
+        <dt>
+          Languages
+        </dt>
+        <dd>
+          German, , English
+        </dd>
+      </div>
+    </dl>
+    <a
+      aria-label="Contact @VeganPlace"
+      className="c10"
       href="mailto:influencer@gmail.com"
     >
-      <button
-        className="c10"
-      >
-        Contact
-      </button>
+      Contact
     </a>
-  </section>
+  </article>
 </section>
 `;

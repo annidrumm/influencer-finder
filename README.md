@@ -1,42 +1,39 @@
 # Influencer Finder
 
-> Final project for the neuefische web development bootcamp
+My final project for the neuefische Web Development Bootcamp.
 
-Find your perfect creator match. Influencer Finder is a mobile-first frontend demo for discovering creators who align with a brand.
+I built Influencer Finder to make it easier for brands to discover creators who fit their needs.
 
-[Open the live demo](https://influencer-finder.vercel.app/)
+I recently revisited the project to improve the user experience, design and performance while keeping the original look and feel.
+
+[View live demo](https://influencer-finder.vercel.app/)
 
 ## Features
 
-- Discover 21 sample creator profiles through name, location and category search.
-- Filter by category and follower range; sort by follower count or name.
-- Save and revisit favourite profiles, with the current discovery filters preserved while navigating.
-- Create, preview and edit a personal demo profile.
-- Responsive compact profile cards, consistent navigation and optimized local WebP images.
+- Search, filter and sort creator profiles
+- Save your favourite creators
+- Create and edit your own profile
+- Mobile-first design
 
-This is a portfolio demo rather than a live creator marketplace. Profiles are sample data; favourites and your own profile are stored on your device. The contact links use a sample email address, and there is no account system or backend.
+The app is a frontend demo with sample data. Favourites and personal profiles are stored locally, and contact links use a sample email address.
 
-## Product experience
+## Design & User Experience
 
-![Influencer Finder user journey: welcome screen, discovering creators, favourites and profile management](docs/influencer-finder-user-journey.png)
+![Influencer Finder user journey](docs/influencer-finder-user-journey.png)
 
-The current interface retains the original palette and Poppins typography with a streamlined user journey.
+I focused on a clean, mobile-first interface with intuitive navigation and a simple user journey.
 
-[View the original Adobe XD design](src/images/influencer.png).
+## Tech Stack
 
-## Tech stack
+React · React Hooks · React Router · Styled Components · Local Storage · Storybook · Cypress · React Testing Library · Vercel
 
-- React, React Hooks, React Router
-- Local Storage, PropTypes, Styled Components
-- Storybook, Cypress, React Testing Library
-- Git, npm, Vercel
+## Getting Started
 
-## Project setup
+Use Node.js 24, install dependencies and start the development server.
 
-1. Clone the repository and use Node.js 24.
-2. Install dependencies: `npm ci --legacy-peer-deps`
-3. Start the development server: `npm start` (http://localhost:3000).
-4. Run unit and component tests: `npm test`.
-5. Create a production build: `npm run build`.
-6. Run Storybook: `npm run storybook`.
-7. To run Cypress tests, start the development server and run `npm run cypress`.
+```bash
+npm ci --legacy-peer-deps
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the app.
